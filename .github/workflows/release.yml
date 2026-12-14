@@ -80,7 +80,7 @@ jobs:
       - name: Release arm64 APK
         uses: svenstaro/upload-release-action@v2
         with:
-          repo_name: bablu/soundwave
+          repo_name: tejasshinde4545k/SoundWave
           repo_token: ${{ secrets.GITHUB_TOKEN }}
           file: build/app/outputs/flutter-apk/app-arm64-v8a-github-release.apk
           asset_name: SoundWave-arm64-v8a.apk
@@ -96,7 +96,7 @@ jobs:
       - name: Release universal APK
         uses: svenstaro/upload-release-action@v2
         with:
-          repo_name: bablu/soundwave
+          repo_name: tejasshinde4545k/SoundWave
           repo_token: ${{ secrets.GITHUB_TOKEN }}
           file: build/app/outputs/flutter-apk/app-github-release.apk
           asset_name: SoundWave.apk

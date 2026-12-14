@@ -27,6 +27,9 @@ import 'package:dynamic_color/dynamic_color.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart'
+    as flutter_localizations;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path_provider/path_provider.dart';
@@ -256,6 +259,9 @@ class _SoundWaveState extends State<SoundWave> with WidgetsBindingObserver {
             localizationsDelegates: [
               AppLocalizations.delegate,
               ...GlobalMaterialLocalizations.delegates,
+              flutter_localizations.GlobalMaterialLocalizations.delegate,
+              flutter_localizations.GlobalWidgetsLocalizations.delegate,
+              flutter_localizations.GlobalCupertinoLocalizations.delegate,
             ],
             supportedLocales: appSupportedLocales,
             locale: languageSetting,
@@ -271,7 +277,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initialisation();
 
-  runApp(const SoundWave());
+  runApp(const ProviderScope(child: SoundWave()));
 }
 
 Future<void> initialisation() async {

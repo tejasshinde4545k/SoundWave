@@ -58,6 +58,7 @@ app.*.map.json
 
 # Android related
 android/app/.cxx/
+dart_defines.json
 
 # Generated localization dart files
 lib/localization/app_*.dart
@@ -70,4 +71,4 @@ lib/config/jamendo_config.dart
 # Environment variables
 .env
 *.env
-
+!example.env

@@ -119,6 +119,12 @@ flutter pub get
 flutter run
 ```
 
+For CineStream movie search, provide the TMDB compile-time defines:
+
+```bash
+flutter run --flavor github --dart-define-from-file=dart_defines.json
+```
+
 ### Railway music client
 
 The Railway-backed client is isolated under [`lib/railway_api/`](lib/railway_api/).

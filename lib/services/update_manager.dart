@@ -36,9 +36,9 @@ import 'package:soundwave/utilities/url_launcher.dart';
 import 'package:soundwave/widgets/auto_format_text.dart';
 
 const String checkUrl =
-    'https://raw.githubusercontent.com/bablu/soundwave/update/check.json';
+    'https://raw.githubusercontent.com/tejasshinde4545k/SoundWave/update/check.json';
 const String releasesUrl =
-    'https://api.github.com/repos/bablu/soundwave/releases/latest';
+    'https://api.github.com/repos/tejasshinde4545k/SoundWave/releases/latest';
 const String downloadUrlKey = 'url';
 const String downloadUrlArm64Key = 'arm64url';
 const String downloadFilename = 'SoundWave.apk';

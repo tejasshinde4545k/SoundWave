@@ -7,19 +7,34 @@
         {
             "name": "Musify-master",
             "request": "launch",
-            "type": "dart"
+            "type": "dart",
+            "envFile": "${workspaceFolder}\\.env",
+            "toolArgs": [
+                "--flavor=github",
+                "--dart-define-from-file=${workspaceFolder}\\dart_defines.json"
+            ]
         },
         {
             "name": "Musify-master (profile mode)",
             "request": "launch",
             "type": "dart",
-            "flutterMode": "profile"
+            "flutterMode": "profile",
+            "envFile": "${workspaceFolder}\\.env",
+            "toolArgs": [
+                "--flavor=github",
+                "--dart-define-from-file=${workspaceFolder}\\dart_defines.json"
+            ]
         },
         {
             "name": "Musify-master (release mode)",
             "request": "launch",
             "type": "dart",
-            "flutterMode": "release"
+            "flutterMode": "release",
+            "envFile": "${workspaceFolder}\\.env",
+            "toolArgs": [
+                "--flavor=github",
+                "--dart-define-from-file=${workspaceFolder}\\dart_defines.json"
+            ]
         }
     ]
 }

@@ -62,7 +62,7 @@ class _BottomNavigationPageState extends State<BottomNavigationPage> {
         if (currentIndex != 0) {
           widget.child.goBranch(0);
         } else {
-          SystemNavigator.pop();
+          _confirmCloseApp();
         }
       },
       child: ValueListenableBuilder<bool>(
@@ -74,6 +74,7 @@ class _BottomNavigationPageState extends State<BottomNavigationPage> {
               _handleOfflineModeChange(isOfflineMode);
             });
           }
+
           _previousOfflineMode = isOfflineMode;
 
           return LayoutBuilder(
@@ -163,6 +164,29 @@ class _BottomNavigationPageState extends State<BottomNavigationPage> {
         },
       ),
     );
+  }
+
+  Future<void> _confirmCloseApp() async {
+    final shouldClose = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Close app?'),
+        content: const Text('Do you want to close the app?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: const Text('Close'),
+          ),
+        ],
+      ),
+    );
+    if (shouldClose == true) {
+      await SystemNavigator.pop();
+    }
   }
 
   List<_NavigationItem> _getNavigationItems(bool isOfflineMode) {

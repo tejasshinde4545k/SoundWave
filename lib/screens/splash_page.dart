@@ -32,8 +32,7 @@ class SplashPage extends StatefulWidget {
   State<SplashPage> createState() => _SplashPageState();
 }
 
-class _SplashPageState extends State<SplashPage>
-    with TickerProviderStateMixin {
+class _SplashPageState extends State<SplashPage> with TickerProviderStateMixin {
   late final AnimationController _mainController;
   late final AnimationController _pulseController;
   late final Animation<double> _fadeAnimation;
@@ -71,17 +70,16 @@ class _SplashPageState extends State<SplashPage>
     );
 
     _pulseAnimation = Tween<double>(begin: 0.96, end: 1.04).animate(
-      CurvedAnimation(
-        parent: _pulseController,
-        curve: Curves.easeInOut,
-      ),
+      CurvedAnimation(parent: _pulseController, curve: Curves.easeInOut),
     );
 
     _mainController.forward();
 
     // Navigate to dashboard after smooth delay
-    _navigationTimer =
-        Timer(const Duration(milliseconds: 1800), _goToDashboard);
+    _navigationTimer = Timer(
+      const Duration(milliseconds: 1800),
+      _goToDashboard,
+    );
   }
 
   @override
@@ -95,7 +93,7 @@ class _SplashPageState extends State<SplashPage>
   void _goToDashboard() {
     if (_hasNavigated || !mounted) return;
     _hasNavigated = true;
-    context.go(NavigationManager.homePath);
+    context.go(NavigationManager.mediaChoicePath);
   }
 
   @override

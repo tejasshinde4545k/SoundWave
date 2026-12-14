@@ -24,6 +24,9 @@ import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:soundwave/constants/version.dart';
+import 'package:soundwave/movies/media_choice_page.dart';
+import 'package:soundwave/movies/movie_pages.dart';
+import 'package:soundwave/movies/movies_home_page.dart';
 import 'package:soundwave/screens/about_page.dart';
 import 'package:soundwave/screens/artist_page.dart';
 import 'package:soundwave/screens/best_artists_page.dart';
@@ -60,11 +63,53 @@ class NavigationManager {
         path: splashPath,
         parentNavigatorKey: parentNavigatorKey,
         pageBuilder: (context, state) {
-          return getPage(
-            child: const SplashPage(),
-            state: state,
-          );
+          return getPage(child: const SplashPage(), state: state);
         },
+      ),
+      GoRoute(
+        path: mediaChoicePath,
+        pageBuilder: (context, state) =>
+            getPage(child: const MediaChoicePage(), state: state),
+      ),
+      GoRoute(
+        path: movieLandingPath,
+        pageBuilder: (context, state) =>
+            getPage(child: const MovieOnboardingPage(), state: state),
+      ),
+      GoRoute(
+        path: movieSignInPath,
+        pageBuilder: (context, state) =>
+            getPage(child: const MovieSignInPage(), state: state),
+      ),
+      GoRoute(
+        path: movieProfilesPath,
+        pageBuilder: (context, state) =>
+            getPage(child: const MovieProfilesPage(), state: state),
+      ),
+      GoRoute(
+        path: movieHomePath,
+        pageBuilder: (context, state) =>
+            getPage(child: const MoviesHomePage(), state: state),
+      ),
+      GoRoute(
+        path: movieDetailsPath,
+        pageBuilder: (context, state) =>
+            getPage(child: const MovieDetailsPage(), state: state),
+      ),
+      GoRoute(
+        path: moviePlayerPath,
+        pageBuilder: (context, state) =>
+            getPage(child: const MoviePlayerPage(), state: state),
+      ),
+      GoRoute(
+        path: movieEpisodesPath,
+        pageBuilder: (context, state) =>
+            getPage(child: const MovieEpisodesPage(), state: state),
+      ),
+      GoRoute(
+        path: movieDownloadsPath,
+        pageBuilder: (context, state) =>
+            getPage(child: const MovieDownloadsPage(), state: state),
       ),
       GoRoute(
         path: '/playlist/:playlistId',
@@ -164,6 +209,16 @@ class NavigationManager {
       router.routeInformationParser;
 
   static const String splashPath = '/splash';
+  static const String mediaChoicePath = '/choose';
+  static const String movieLandingPath = '/movies';
+  static const String movieSignInPath = '/movies/sign-in';
+  static const String movieProfilesPath = '/movies/profiles';
+  static const String movieHomePath = '/movies/home';
+  static const String movieDetailsPath = '/movies/details';
+  static const String moviePlayerPath = '/movies/player';
+  static const String movieEpisodesPath = '/movies/episodes';
+  static const String movieDownloadsPath = '/movies/downloads';
+  static const String moviesPath = movieHomePath;
   static const String homePath = '/home';
   static const String timeMachinePath = '$homePath/timeMachine';
   static const String releasedThisWeekPath = '$homePath/releasedThisWeek';
@@ -209,8 +264,9 @@ class NavigationManager {
               GoRoute(
                 path: 'releasedThisWeek',
                 pageBuilder: (context, state) {
-                  final extraMap =
-                      state.extra is Map ? state.extra as Map : null;
+                  final extraMap = state.extra is Map
+                      ? state.extra as Map
+                      : null;
                   return _pushPage(
                     child: ReleasedThisWeekPage(
                       initialSongs: extraMap?['songs'] as List?,
@@ -223,8 +279,9 @@ class NavigationManager {
               GoRoute(
                 path: 'bestArtists',
                 pageBuilder: (context, state) {
-                  final extraMap =
-                      state.extra is Map ? state.extra as Map : null;
+                  final extraMap = state.extra is Map
+                      ? state.extra as Map
+                      : null;
                   return _pushPage(
                     child: BestArtistsPage(
                       initialArtists: (extraMap?['artists'] as List?)
@@ -407,9 +464,7 @@ class NavigationManager {
       path: 'playlist/:playlistId',
       pageBuilder: (context, state) => _pushPage(
         child: PlaylistPage(
-          playlistId: _decodePathParameter(
-            state.pathParameters['playlistId'],
-          ),
+          playlistId: _decodePathParameter(state.pathParameters['playlistId']),
           playlistData: _extraAsMap(state.extra),
           provider: state.uri.queryParameters['provider'],
         ),
